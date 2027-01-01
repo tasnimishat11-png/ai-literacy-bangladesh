@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>AI Literacy Bangladesh — Survey</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #737373;
+      --line: #e7e7e7;
+      --soft: #f6f6f6;
+      --accent: #222;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; }
+    .shell { width: min(100% - 40px, 760px); margin: 0 auto; }
+    header {
+      height: 72px; display: flex; align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
+    .brand span { color: var(--muted); font-weight: 450; }
+    main { padding: 76px 0 56px; }
+    .eyebrow {
+      color: var(--muted); font-size: 12px; font-weight: 650;
+      letter-spacing: .09em; text-transform: uppercase;
+    }
+    h1 {
+      max-width: 650px; margin: 16px 0 16px;
+      font-size: clamp(34px, 6vw, 52px); line-height: 1.08;
+      letter-spacing: -.055em; font-weight: 650;
+    }
+    .intro {
+      max-width: 610px; color: #555; font-size: 16px;
+      line-height: 1.7; margin: 0;
+    }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      color: var(--muted); font-size: 13px; margin: 28px 0 34px;
+    }
+    .primary, .secondary {
+      min-height: 48px; padding: 0 21px; border-radius: 7px;
+      cursor: pointer; transition: background .15s ease, border-color .15s ease;
+    }
+    .primary { color: white; background: #171717; border: 1px solid #171717; }
+    .primary:hover { background: #383838; }
+    .secondary { color: var(--ink); background: white; border: 1px solid #d8d8d8; }
+    .secondary:hover { background: var(--soft); }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    .survey { display: none; padding-top: 46px; }
+    .topline { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+    .track { height: 3px; background: #ededed; margin: 14px 0 48px; overflow: hidden; }
+    .fill { height: 100%; width: 0; background: #222; transition: width .25s ease; }
+    .question-kicker { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    h2 {
+      font-size: clamp(25px, 4vw, 34px); line-height: 1.2;
+      letter-spacing: -.04em; font-weight: 620; margin: 0 0 12px;
+    }
+    .hint { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 28px; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 15px 16px; border: 1px solid var(--line);
+      border-radius: 7px; cursor: pointer; line-height: 1.45;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .option:hover { border-color: #aaa; }
+    .option:has(input:checked) { border-color: #333; background: #f8f8f8; }
+    .option input { accent-color: #222; margin: 3px 0 0; flex: 0 0 auto; }
+    .field {
+      width: 100%; min-height: 112px; padding: 14px;
+      border: 1px solid #dcdcdc; border-radius: 7px;
+      resize: vertical; outline: none;
+    }
+    .field:focus { border-color: #777; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 34px; padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .nav-right { display: flex; gap: 9px; }
+    .error { min-height: 20px; color: #a32626; font-size: 13px; margin-top: 12px; }
+    .complete { display: none; padding: 100px 0; text-align: center; }
+    .complete h2 { margin-bottom: 12px; }
+    .complete p { color: var(--muted); line-height: 1.6; }
+    footer {
+      border-top: 1px solid var(--line); padding: 20px 0 28px;
+      color: var(--muted); font-size: 12px; line-height: 1.5;
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 32px, 760px); }
+      main { padding-top: 54px; }
+      .survey { padding-top: 32px; }
+      .track { margin-bottom: 38px; }
+      .nav { align-items: stretch; }
+      .nav-right { flex: 1; justify-content: flex-end; }
+      .nav button { min-width: 88px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell"><div class="brand">AI Literacy Bangladesh <span>/ Research survey</span></div></div>
+  </header>
+
+  <main class="shell">
+    <section id="landing">
+      <div class="eyebrow">Academic research · Bangladesh</div>
+      <h2>The Human and Organisational Dimensions of Information Security, Behavioural Vulnerabilities and Institutional Preparedness in the Era of Rapid AI Adoption in Bangladesh</h2>
+      <p class="intro">
+        An Investigation into Human Behaviour, Data Security Awareness, Organisational Governance and Institutional Readiness for Emerging AI-Related Risks in Bangladesh.
+      </p>
+      <div class="meta">
+        <span>5–7 minutes</span>
+        <span>Your respone will be confidential</span>
+        <span>Voluntary participation</span>
+      </div>
+      <button class="primary" id="startBtn">Start survey</button>
+    </section>
+
+    <section class="survey" id="survey" aria-live="polite">
+      <div class="topline">
+        <span id="sectionName">Consent and eligibility</span>
+        <span id="counter">Question 1 of 23</span>
+      </div>
+      <div class="track"><div class="fill" id="progress"></div></div>
+      <div class="question-kicker" id="questionKicker"></div>
+      <h2 id="questionTitle"></h2>
+      <p class="hint" id="questionHint"></p>
+      <div class="options" id="answerArea"></div>
+      <div class="error" id="error" role="alert"></div>
+      <div class="nav">
+        <button class="secondary" id="backBtn">Back</button>
+        <div class="nav-right">
+          <button class="primary" id="nextBtn">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="complete" id="complete">
+      <div class="eyebrow">Survey preview</div>
+      <h2>Thank you for your time.</h2>
+      <p>This is the frontend preview. Responses are not being submitted or stored yet.</p>
+      <button class="secondary" id="restartBtn">Return to start</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">AI Literacy · Independent Research</div>
+  </footer>
+
+<script>
+const questions = [
+  {section:"Consent and eligibility", title:"Are you 18 years of age or older?", type:"single", required:true, options:["Yes","No"], key:"age_18_plus"},
+  {section:"Consent and eligibility", title:"Do you voluntarily agree to participate in this research?", hint:"You may stop at any time. Please do not include passwords or confidential workplace information in your answers.", type:"single", required:true, options:["Yes, I agree","No, I do not agree"], key:"consent"},
+  {section:"About you", title:"Which option best describes your current primary role?", hint:"Choose the one that best describes your main current role.", type:"single", required:true, options:["University student","Employee","Professional"], key:"participant_group"},
+  {section:"About you", title:"What is your age group?", type:"single", required:true, options:["18–24","25–34","35–44","45–54","55 or above","Prefer not to say"], key:"age_group"},
+  {section:"About you", title:"Which field is most relevant to your study or work?", type:"single", required:true, options:["IT and Technology","Business and Management","Finance and Accounting","Education","Healthcare","Engineering","Government and Public Services","Law","Other"], key:"field_of_work"},
+  {section:"AI use", title:"Have you ever used a generative AI tool?", type:"single", required:true, options:["Yes","No","Not sure"], key:"ai_use"},
+  {section:"AI use", title:"Which generative AI tools have you used?", hint:"Select all that apply.", type:"multi", required:true, options:["ChatGPT","Google Gemini","Microsoft Copilot","DeepSeek","Claude","Other","I have never used any"], key:"ai_tools_used"},
+  {section:"AI use", title:"How often do you use generative AI tools?", type:"single", required:true, options:["Several times a day","Daily","Several times a week","Occasionally","Rarely","Never"], key:"ai_usage_frequency"},
+  {section:"AI use", title:"What do you use generative AI for?", hint:"Select all that apply.", type:"multi", required:true, options:["Study or learning","Writing and editing","Research and information gathering","Coding or technical tasks","Business or professional work","Personal or everyday use","Other","I do not use generative AI"], key:"ai_usage_purpose"},
+  {section:"AI literacy", title:"How confident are you in understanding how generative AI works?", type:"single", required:true, options:["Very confident","Somewhat confident","Neither confident nor unconfident","Not very confident","Not at all confident"], key:"ai_literacy_level"},
+  {section:"AI literacy", title:"Can generative AI produce incorrect or misleading answers?", type:"single", required:true, options:["Yes","No","Not sure"], key:"ai_accuracy_awareness"},
+  {section:"AI literacy", title:"Which statement best describes how AI services handle conversations?", type:"single", required:true, options:["Every conversation is automatically used to train AI models","Conversations are never stored or used","Data handling and model training vary by provider, product, account and settings","Not sure"], key:"ai_data_handling_awareness"},
+  {section:"Privacy and cybersecurity", title:"Have you ever entered any of the following into a public AI tool?", hint:"Select all that apply. Do not provide the actual information.", type:"multi", required:true, options:["Personal contact information","Academic assignments or unpublished research","Workplace or internal information","Customer or client information","Passwords or login credentials","Financial information","None of these","Prefer not to say"], key:"sensitive_data_shared"},
+  {section:"Privacy and cybersecurity", title:"How often do you consider whether information is sensitive or confidential before entering it into an AI tool?", type:"single", required:true, options:["Always","Often","Sometimes","Rarely","Never"], key:"privacy_consideration"},
+  {section:"Privacy and cybersecurity", title:"Before this survey, were you aware that information submitted to AI services may be processed or retained under their policies and settings?", type:"single", required:true, options:["Yes, clearly aware","Had some understanding","No","Not sure"], key:"data_retention_awareness"},
+  {section:"Privacy and cybersecurity", title:"You need to analyse a confidential workplace document. What would you most likely do?", type:"single", required:true, options:["Upload it directly to a public AI chatbot","Remove identifying and confidential information and use an approved AI tool","Use only an organisation-approved AI tool according to its rules","Avoid using AI for this task","Not sure"], key:"workplace_scenario"},
+  {section:"Privacy and cybersecurity", title:"How often do you verify AI-generated information before using it for important decisions?", type:"single", required:true, options:["Always","Often","Sometimes","Rarely","Never"], key:"output_verification"},
+  {section:"Organisational practices", title:"Does your organisation have a formal policy or guideline for generative AI use?", hint:"If you are not currently employed or professionally active, choose Not applicable.", type:"single", required:true, options:["Yes","No","Not sure","Not applicable"], key:"organisation_policy", workOnly:true},
+  {section:"Organisational practices", title:"Have you received formal training on safe or responsible AI use?", type:"single", required:true, options:["Yes","No","Not sure","Not applicable"], key:"ai_training", workOnly:true},
+  {section:"Organisational practices", title:"Does your organisation provide or recommend approved AI tools?", type:"single", required:true, options:["Yes","No","Not sure","Not applicable"], key:"approved_ai_tools", workOnly:true},
+  {section:"Organisational practices", title:"Have you been informed which information must not be shared with public AI tools?", type:"single", required:true, options:["Yes","No","Not sure","Not applicable"], key:"confidentiality_guidance", workOnly:true},
+  {section:"Final opinion", title:"What would help people in Bangladesh use AI more safely?", hint:"Select up to three.", type:"multi", required:true, max:3, options:["AI literacy education","Cybersecurity and privacy training","Clear organisational AI policies","Public awareness campaigns","Safer and more transparent AI tools","Government guidelines or regulation","Other"], key:"safety_recommendations"},
+  {section:"Final opinion", title:"Do you have any additional thoughts on AI literacy, privacy or cybersecurity in Bangladesh?", hint:"Optional. Please do not include personal identifiers, passwords or confidential information.", type:"textarea", required:false, key:"additional_comments"}
+];
+
+let index = 0;
+const answers = {};
+const landing = document.getElementById("landing");
+const survey = document.getElementById("survey");
+const complete = document.getElementById("complete");
+const answerArea = document.getElementById("answerArea");
+const errorBox = document.getElementById("error");
+
+function visibleQuestions() {
+  return questions.filter(q => !q.workOnly || ["Employee","Professional"].includes(answers.participant_group));
+}
+function currentQuestion() { return visibleQuestions()[index]; }
+
+function render() {
+  const list = visibleQuestions();
+  if (index >= list.length) {
+    survey.style.display = "none";
+    complete.style.display = "block";
+    return;
+  }
+  const q = currentQuestion();
+  document.getElementById("sectionName").textContent = q.section;
+  document.getElementById("counter").textContent = `Question ${index + 1} of ${list.length}`;
+  document.getElementById("progress").style.width = `${(index / list.length) * 100}%`;
+  document.getElementById("questionKicker").textContent = `QUESTION ${index + 1}`;
+  document.getElementById("questionTitle").textContent = q.title;
+  document.getElementById("questionHint").textContent = q.hint || (q.type === "multi" ? "Select all that apply." : "");
+  answerArea.innerHTML = "";
+  errorBox.textContent = "";
+
+  const saved = answers[q.key];
+  if (q.type === "textarea") {
+    const area = document.createElement("textarea");
+    area.className = "field";
+    area.maxLength = 4000;
+    area.placeholder = "Write your response here...";
+    area.value = saved || "";
+    area.addEventListener("input", () => answers[q.key] = area.value);
+    answerArea.appendChild(area);
+  } else {
+    q.options.forEach((option, i) => {
+      const label = document.createElement("label");
+      label.className = "option";
+      const input = document.createElement("input");
+      input.type = q.type === "multi" ? "checkbox" : "radio";
+      input.name = q.key;
+      input.value = option;
+      input.checked = q.type === "multi" ? (saved || []).includes(option) : saved === option;
+      input.addEventListener("change", () => {
+        if (q.type === "multi") {
+          let values = [...(answers[q.key] || [])];
+          if (input.checked) {
+            if (q.max && values.length >= q.max) {
+              input.checked = false;
+              errorBox.textContent = `Please select no more than ${q.max} options.`;
+              return;
+            }
+            values.push(option);
+          } else values = values.filter(v => v !== option);
+          const exclusive = ["None of these","Prefer not to say","I have never used any","I do not use generative AI"];
+          if (exclusive.includes(option) && input.checked) {
+            values = [option];
+            answerArea.querySelectorAll('input[type="checkbox"]').forEach(el => {
+              if (el !== input) el.checked = false;
+            });
+          } else if (input.checked) {
+            values = values.filter(v => !exclusive.includes(v));
+            answerArea.querySelectorAll('input[type="checkbox"]').forEach(el => {
+              if (exclusive.includes(el.value)) el.checked = false;
+            });
+          }
+          answers[q.key] = values;
+        } else {
+          answers[q.key] = option;
+          if (q.key === "age_18_plus" && option === "No") {
+            errorBox.textContent = "This survey is only for people aged 18 or older.";
+          } else if (q.key === "consent" && option === "No, I do not agree") {
+            errorBox.textContent = "Consent is required to participate.";
+          } else errorBox.textContent = "";
+        }
+      });
+      const text = document.createElement("span");
+      text.textContent = option;
+      label.append(input, text);
+      answerArea.appendChild(label);
+    });
+  }
+  document.getElementById("backBtn").disabled = index === 0;
+  document.getElementById("nextBtn").textContent = index === list.length - 1 ? "Finish preview" : "Continue";
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  landing.style.display = "none";
+  survey.style.display = "block";
+  render();
+});
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (index > 0) index--;
+  render();
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  const q = currentQuestion();
+  const value = answers[q.key];
+  if (q.required && (!value || (Array.isArray(value) && value.length === 0))) {
+    errorBox.textContent = "Please select an answer to continue.";
+    return;
+  }
+  if (q.key === "age_18_plus" && value === "No") {
+    survey.style.display = "none";
+    complete.style.display = "block";
+    complete.querySelector("h2").textContent = "Thank you for your interest.";
+    complete.querySelector("p").textContent = "This survey is only open to participants aged 18 or older.";
+    return;
+  }
+  if (q.key === "consent" && value === "No, I do not agree") {
+    survey.style.display = "none";
+    complete.style.display = "block";
+    complete.querySelector("h2").textContent = "Thank you for your time.";
+    complete.querySelector("p").textContent = "You have chosen not to participate. No response has been submitted.";
+    return;
+  }
+  index++;
+  render();
+});
+document.getElementById("restartBtn").addEventListener("click", () => {
+  index = 0;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  complete.style.display = "none";
+  landing.style.display = "block";
+  complete.querySelector("h2").textContent = "Thank you for your time.";
+  complete.querySelector("p").textContent = "This is the frontend preview. Responses are not being submitted or stored yet.";
+});
+</script>
+</body>
+</html>
