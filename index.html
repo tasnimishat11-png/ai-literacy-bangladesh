@@ -123,7 +123,7 @@
       </p>
       <div class="meta">
         <span>5–7 minutes</span>
-        <span>Your respone will be confidential</span>
+        <span>Your response will be treated confidentially</span>
         <span>Voluntary participation</span>
       </div>
       <button class="primary" id="startBtn">Start survey</button>
@@ -151,7 +151,7 @@
     <section class="complete" id="complete">
       <div class="eyebrow">Survey preview</div>
       <h2>Thank you for your time.</h2>
-      <p>This is the frontend preview. Responses are not being submitted or stored yet.</p>
+      <p>Your responses have been submitted successfully. Thank you for contributing to this research.</p>
       <button class="secondary" id="restartBtn">Return to start</button>
     </section>
   </main>
@@ -161,6 +161,8 @@
   </footer>
 
 <script>
+const API_URL = "https://ai-literacy-api.tasnimishat-11.workers.dev/submit";
+
 const questions = [
   {section:"Consent and eligibility", title:"Are you 18 years of age or older?", type:"single", required:true, options:["Yes","No"], key:"age_18_plus"},
   {section:"Consent and eligibility", title:"Do you voluntarily agree to participate in this research?", hint:"You may stop at any time. Please do not include passwords or confidential workplace information in your answers.", type:"single", required:true, options:["Yes, I agree","No, I do not agree"], key:"consent"},
@@ -275,7 +277,7 @@ function render() {
     });
   }
   document.getElementById("backBtn").disabled = index === 0;
-  document.getElementById("nextBtn").textContent = index === list.length - 1 ? "Finish preview" : "Continue";
+  document.getElementById("nextBtn").textContent = index === list.length - 1 ? "Submit survey" : "Continue";
 }
 
 document.getElementById("startBtn").addEventListener("click", () => {
@@ -308,9 +310,52 @@ document.getElementById("nextBtn").addEventListener("click", () => {
     complete.querySelector("p").textContent = "You have chosen not to participate. No response has been submitted.";
     return;
   }
+  if (index === visibleQuestions().length - 1) {
+    submitSurvey();
+    return;
+  }
   index++;
   render();
 });
+
+async function submitSurvey() {
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = true;
+  nextBtn.textContent = "Submitting...";
+  errorBox.textContent = "";
+
+  const payload = {
+    ...answers,
+    consent: answers.consent === "Yes, I agree",
+    age_18_plus: answers.age_18_plus === "Yes"
+  };
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Submission failed. Please try again.");
+    }
+
+    survey.style.display = "none";
+    complete.style.display = "block";
+    complete.querySelector(".eyebrow").textContent = "Submission complete";
+    complete.querySelector("h2").textContent = "Thank you for your participation.";
+    complete.querySelector("p").textContent =
+      "Your response has been submitted successfully.";
+  } catch (error) {
+    errorBox.textContent =
+      error.message || "Unable to submit your response. Please check your connection and try again.";
+    nextBtn.disabled = false;
+    nextBtn.textContent = "Submit survey";
+  }
+}
+
 document.getElementById("restartBtn").addEventListener("click", () => {
   index = 0;
   Object.keys(answers).forEach(k => delete answers[k]);
@@ -322,3 +367,4 @@ document.getElementById("restartBtn").addEventListener("click", () => {
 </script>
 </body>
 </html>
+
